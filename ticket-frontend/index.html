@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Ticket Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Support Ticket Tracker</h1>
+
+    <div id="banner" class="msg"></div>
+
+    <!-- Dashboard -->
+    <section class="card">
+      <h2>Dashboard</h2>
+      <p id="dashboard-status" class="helper-text"></p>
+      <div class="dashboard">
+        <div class="stat">
+          <div class="stat-label">Total Tickets</div>
+          <div id="count-total" class="num">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Open</div>
+          <div id="count-open" class="num">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">In Progress</div>
+          <div id="count-progress" class="num">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Resolved</div>
+          <div id="count-resolved" class="num">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create Ticket Form -->
+    <section class="card">
+      <h2>Create Ticket</h2>
+      <form id="create-form">
+        <div class="row">
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required />
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <input id="category" name="category" type="text" placeholder="e.g. Network, Billing" required />
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="field mt-10">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" required></textarea>
+        </div>
+        <div class="mt-10">
+          <button type="submit">Submit Ticket</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters & Ticket List -->
+    <section class="card">
+      <h2>Tickets</h2>
+      <div class="row">
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="">All</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-category">Category</label>
+          <input id="filter-category" type="text" placeholder="Filter by category" />
+        </div>
+        <div class="field">
+          <label for="filter-priority">Priority</label>
+          <select id="filter-priority">
+            <option value="">All</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+        <div class="row">
+          <button type="button" id="apply-filters-btn">Apply</button>
+          <button type="button" id="reset-filters-btn" class="secondary">Reset</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Subject</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tickets-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Ticket Details & Status History -->
+    <section id="details-card" class="card hidden">
+      <h2>Ticket Details</h2>
+      <div id="ticket-detail"></div>
+
+      <div class="row mt-12">
+        <div class="field max-w-240">
+          <label for="status-select">Update Status</label>
+          <select id="status-select">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <button type="button" id="save-status-btn">Save Status</button>
+      </div>
+
+      <h3 class="mt-16">Status History</h3>
+      <div id="history-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
