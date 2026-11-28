@@ -1,5 +1,4 @@
 # Support Ticket Tracker
-
 A full-stack web application to create support tickets, filter them by status/category/priority, update ticket statuses (`Open`, `In Progress`, `Resolved`), view status change history, and track ticket counts on a summary dashboard.
 
 ## Features
